@@ -4,6 +4,7 @@ import { ALEBRIJE_ORNAMENTS, CANDADOS, SHOP_ITEMS } from '../config/constants';
 import { t } from '../config/i18n';
 import type { AppState } from '../types/app';
 import { AlebrijeSVG } from './AlebrijeSVG';
+import { AnimatedNumber, PapelPicadoStrip } from './Ornaments';
 
 interface TiendaViewProps {
   state: AppState;
@@ -27,25 +28,26 @@ export const TiendaView: React.FC<TiendaViewProps> = ({
   };
 
   return (
-    <div className="space-y-6 pb-6">
-      <div className="rounded-3xl bg-gradient-to-br from-[#3D2244] to-[#2B1730] border border-[#E9BD55]/30 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="space-y-1">
-          <h1 className="font-serif text-2xl font-semibold">{t('shop.title')}</h1>
-          <p className="text-xs text-[#FBF6EC]/75 max-w-lg leading-relaxed">
-            {t('shop.subtitle')}
-          </p>
-        </div>
-        <div className="flex items-center gap-2 shrink-0">
-          <Flower2 className="w-6 h-6 text-[#E9BD55]" />
-          <span className="font-serif text-3xl font-semibold tabular-nums text-[#FBF6EC]">
-            {state.petals}
-          </span>
-          <span className="text-xs text-[#E9BD55]">pétalas</span>
+    <div className="space-y-6 pb-8">
+      <div className="glass-card overflow-hidden">
+        <PapelPicadoStrip />
+        <div className="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <h1 className="font-serif text-[26px] font-semibold text-[#FBF6EC]">{t('shop.title')}</h1>
+            <p className="text-[15px] text-[#FBF6EC]/90 max-w-lg leading-[1.5]">
+              {t('shop.subtitle')}
+            </p>
+          </div>
+          <div className="flex items-center gap-2 shrink-0">
+            <Flower2 strokeWidth={1.6} className="w-7 h-7 text-[#E9BD55]" />
+            <AnimatedNumber value={state.petals} className="font-serif text-[34px] font-semibold text-[#FBF6EC]" />
+            <span className="text-[14px] text-[#F7DC91]">pétalas</span>
+          </div>
         </div>
       </div>
 
       {toast && (
-        <div className="rounded-2xl bg-[#7A2348] border border-[#E9BD55]/50 text-[#FBF6EC] text-xs px-4 py-3 animate-fade-up">
+        <div className="rounded-2xl bg-[#7A2348] border border-[#E9BD55]/60 text-[#FBF6EC] text-[14px] px-4 py-3 animate-fade-up">
           {toast}
         </div>
       )}
@@ -58,24 +60,21 @@ export const TiendaView: React.FC<TiendaViewProps> = ({
           const canBuy = state.petals >= item.cost;
 
           return (
-            <article
-              key={item.id}
-              className="rounded-3xl bg-[#371E3E] border border-[#E9BD55]/25 p-5 flex flex-col justify-between gap-4"
-            >
-              <div className="space-y-2">
+            <article key={item.id} className="glass-card p-6 flex flex-col justify-between gap-5">
+              <div className="space-y-2.5">
                 <div className="flex items-baseline justify-between gap-2">
-                  <h2 className="font-serif text-lg font-semibold">{t(item.titleKey)}</h2>
-                  <span className="text-sm font-semibold text-[#E9BD55] tabular-nums shrink-0">
+                  <h2 className="font-serif text-[21px] font-semibold text-[#FBF6EC]">{t(item.titleKey)}</h2>
+                  <span className="text-[15px] font-semibold text-[#F7DC91] tabular-nums shrink-0">
                     {item.cost} pétalas
                   </span>
                 </div>
-                <p className="text-xs text-[#FBF6EC]/75 leading-relaxed">{t(item.descKey)}</p>
+                <p className="text-[15px] text-[#FBF6EC]/90 leading-[1.5]">{t(item.descKey)}</p>
 
                 {item.kind === 'unlock_week' && (
                   <select
                     value={selectedCandadoForWeek}
                     onChange={(e) => setSelectedCandadoForWeek(e.target.value)}
-                    className="w-full mt-1 rounded-xl bg-[#2B1730] border border-[#E9BD55]/30 px-3 py-2 text-xs text-[#FBF6EC]"
+                    className="w-full mt-1 rounded-xl bg-[#1E0F24]/85 border border-[#E9BD55]/35 px-3 py-2.5 text-[14px] text-[#FBF6EC]"
                   >
                     {CANDADOS.filter((c) => c.id !== 'pack_chat_5').map((c) => (
                       <option key={c.id} value={c.id}>
@@ -85,18 +84,15 @@ export const TiendaView: React.FC<TiendaViewProps> = ({
                   </select>
                 )}
 
-                <div className="pt-2 space-y-1">
-                  <div className="flex justify-between text-[11px]">
-                    <span className="text-[#FBF6EC]/70">
+                <div className="pt-2 space-y-1.5">
+                  <div className="flex justify-between text-[13px]">
+                    <span className="text-[#FBF6EC]/90">
                       {missing > 0 ? `${t('shop.missing')} ${missing} pétalas` : t('shop.enough')}
                     </span>
-                    <span className="text-[#E9BD55] tabular-nums">{pct}%</span>
+                    <span className="text-[#F7DC91] font-medium tabular-nums">{pct}%</span>
                   </div>
-                  <div className="h-2 rounded-full bg-[#2B1730] overflow-hidden">
-                    <div
-                      className="h-full bg-[#E9BD55] transition-all duration-300"
-                      style={{ width: `${pct}%` }}
-                    />
+                  <div className="h-2.5 rounded-full bg-white/12 overflow-hidden">
+                    <div className="h-full bg-[#E9BD55] transition-all duration-300" style={{ width: `${pct}%` }} />
                   </div>
                 </div>
               </div>
@@ -108,7 +104,7 @@ export const TiendaView: React.FC<TiendaViewProps> = ({
                   onRedeemShopItem(item.id, item.kind === 'unlock_week' ? selectedCandadoForWeek : undefined);
                   notify(`¡Canjeaste ${t(item.titleKey)}!`);
                 }}
-                className="w-full py-3 rounded-xl bg-[#E9BD55] text-[#2B1730] font-semibold text-xs hover:bg-[#F7DC91] disabled:opacity-40 min-h-[44px]"
+                className="btn-gold w-full"
               >
                 {t('shop.redeem')}
               </button>
@@ -118,22 +114,22 @@ export const TiendaView: React.FC<TiendaViewProps> = ({
       </div>
 
       {/* Alebrije ornaments */}
-      <section className="rounded-3xl bg-[#371E3E] border border-[#E9BD55]/25 p-6 space-y-5">
+      <section className="glass-card p-6 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h2 className="font-serif text-xl font-semibold">{t('shop.ornamentsTitle')}</h2>
-            <p className="text-xs text-[#FBF6EC]/70">
+            <h2 className="font-serif text-[24px] font-semibold text-[#FBF6EC]">{t('shop.ornamentsTitle')}</h2>
+            <p className="text-[15px] text-[#FBF6EC]/90">
               Visten a tu alebrije con tradición. Nunca se venden por dinero.
             </p>
           </div>
           {state.alebrije && (
             <div className="self-center sm:self-auto">
-              <AlebrijeSVG alebrije={state.alebrije} size={86} />
+              <AlebrijeSVG alebrije={state.alebrije} size={118} />
             </div>
           )}
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {ALEBRIJE_ORNAMENTS.map((orn) => {
             const owned = Boolean(state.alebrije?.ownedOrnaments.includes(orn.id));
             const equipped = Boolean(state.alebrije?.equippedOrnaments.includes(orn.id));
@@ -143,38 +139,38 @@ export const TiendaView: React.FC<TiendaViewProps> = ({
             return (
               <div
                 key={orn.id}
-                className="rounded-2xl bg-[#2B1730]/70 border border-white/10 p-4 flex flex-col justify-between gap-3"
+                className="rounded-2xl bg-[#1E0F24]/60 border border-[#E9BD55]/20 p-4 flex flex-col justify-between gap-4"
               >
                 <div className="space-y-1">
                   <div className="flex items-baseline justify-between gap-2">
-                    <h3 className="font-serif font-semibold text-sm">{orn.name}</h3>
+                    <h3 className="font-serif font-semibold text-[17px] text-[#FBF6EC]">{orn.name}</h3>
                     {!owned && (
-                      <span className="text-xs text-[#E9BD55] tabular-nums">{orn.cost}</span>
+                      <span className="text-[14px] font-semibold text-[#F7DC91] tabular-nums">{orn.cost}</span>
                     )}
                   </div>
-                  <p className="text-[11px] text-[#FBF6EC]/70">{orn.desc}</p>
+                  <p className="text-[14px] text-[#FBF6EC]/90">{orn.desc}</p>
                 </div>
 
                 {owned ? (
                   <button
                     type="button"
                     onClick={() => onToggleOrnament(orn.id)}
-                    className={`w-full py-2 rounded-xl text-xs font-semibold min-h-[40px] flex items-center justify-center gap-1 ${
+                    className={`w-full min-h-[48px] rounded-xl text-[15px] font-semibold flex items-center justify-center gap-1.5 transition-colors ${
                       equipped
-                        ? 'bg-[#E9BD55]/20 text-[#E9BD55] border border-[#E9BD55]/50'
-                        : 'bg-[#7A2348] text-[#FBF6EC] hover:bg-[#8A3FB0]'
+                        ? 'bg-[#E9BD55]/20 text-[#F7DC91] border border-[#E9BD55]/60'
+                        : 'bg-[#7A2348] text-[#FBF6EC] border border-[#E9BD55]/30 hover:bg-[#8A3FB0]'
                     }`}
                   >
-                    {equipped && <Check className="w-3.5 h-3.5" />}
+                    {equipped && <Check strokeWidth={1.8} className="w-4 h-4" />}
                     <span>{equipped ? t('shop.equipped') : t('shop.equip')}</span>
                   </button>
                 ) : (
-                  <div className="space-y-2">
+                  <div className="space-y-2.5">
                     <div className="space-y-1">
-                      <p className="text-[10px] text-[#FBF6EC]/65 tabular-nums">
+                      <p className="text-[13px] text-[#FBF6EC]/85 tabular-nums">
                         {missing > 0 ? `${t('shop.missing')} ${missing} pétalas` : t('shop.enough')}
                       </p>
-                      <div className="h-1.5 rounded-full bg-white/10 overflow-hidden">
+                      <div className="h-2 rounded-full bg-white/12 overflow-hidden">
                         <div className="h-full bg-[#E9BD55]" style={{ width: `${pct}%` }} />
                       </div>
                     </div>
@@ -185,7 +181,7 @@ export const TiendaView: React.FC<TiendaViewProps> = ({
                         onBuyOrnament(orn.id, orn.cost);
                         notify(`¡Agregaste "${orn.name}" a tu alebrije!`);
                       }}
-                      className="w-full py-2 rounded-xl bg-[#E9BD55] text-[#2B1730] font-semibold text-xs hover:bg-[#F7DC91] disabled:opacity-40 min-h-[40px]"
+                      className="btn-gold w-full !min-h-[48px] !text-[15px]"
                     >
                       {t('shop.redeem')}
                     </button>

@@ -6,6 +6,7 @@ import { getZodiacFromBirthDate } from '../utils/astronomy';
 import { getMonthKey, isPaseActive } from '../utils/helpers';
 import type { AppState, ChatMessage } from '../types/app';
 import { DonaRosaAvatar } from './BrandLogo';
+import { PapelPicadoStrip, ShufflingReadingSkeleton } from './Ornaments';
 
 interface ChatViewProps {
   state: AppState;
@@ -85,40 +86,42 @@ export const ChatView: React.FC<ChatViewProps> = ({ state, onAddChatMessages, on
   };
 
   return (
-    <div className="flex flex-col h-[calc(100vh-190px)] min-h-[460px] rounded-3xl bg-[#371E3E] border border-[#E9BD55]/25 overflow-hidden shadow-xl">
-      {/* Chat Header with avatar + exact tagline */}
-      <div className="p-4 border-b border-white/10 flex items-center gap-3 bg-[#2B1730]/55 shrink-0">
-        <DonaRosaAvatar size={46} />
+    <div className="glass-card flex flex-col h-[calc(100vh-196px)] min-h-[480px] overflow-hidden">
+      <PapelPicadoStrip />
+
+      {/* Header */}
+      <div className="p-4 border-b border-[#E9BD55]/20 flex items-center gap-3.5 bg-[#1E0F24]/55 shrink-0">
+        <DonaRosaAvatar size={52} />
         <div className="min-w-0">
-          <h1 className="font-serif text-lg font-semibold leading-tight">Doña Rosa</h1>
-          <p className="text-[11px] text-[#E9BD55]/90 leading-snug">
+          <h1 className="font-serif text-[22px] font-semibold leading-tight text-[#FBF6EC]">
+            Doña Rosa
+          </h1>
+          <p className="text-[13px] text-[#F7DC91] leading-snug">
             {t('donaRosaTagline')}
           </p>
         </div>
       </div>
 
       {/* Balance strip (never exposes CHAT_MONTHLY_CAP) */}
-      <div className="px-4 py-2 bg-[#2B1730]/35 border-b border-white/10 text-[11px] text-[#FBF6EC]/75 flex items-center justify-between shrink-0">
+      <div className="px-4 py-2.5 bg-[#1E0F24]/35 border-b border-white/10 text-[13px] text-[#FBF6EC]/90 flex items-center justify-between shrink-0">
         <span>
-          {paseOn
-            ? 'Pase Completo activo'
-            : `Preguntas disponibles: ${totalNonPaseLeft}`}
+          {paseOn ? 'Pase Completo activo' : `Preguntas disponibles: ${totalNonPaseLeft}`}
         </span>
         {!paseOn && (
           <button
             type="button"
             onClick={onGoToCandados}
-            className="text-[#E9BD55] hover:underline font-medium"
+            className="text-[#F7DC91] hover:underline font-medium"
           >
             Ver packs y Pase
           </button>
         )}
       </div>
 
-      {/* Messages area */}
-      <div className="flex-1 overflow-y-auto p-4 space-y-4">
+      {/* Messages */}
+      <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
         {state.chatHistory.length === 0 && (
-          <div className="rounded-2xl bg-[#2B1730]/60 p-4 text-sm text-[#FBF6EC]/90 leading-relaxed max-w-[88%]">
+          <div className="letter-card px-5 py-4 text-[15px] leading-[1.55] max-w-[90%]">
             “Cuéntame, {state.profile?.name || 'mija'}, ¿qué traes hoy en el corazón? Podemos platicar de tarot, tus ángeles, tu signo, los números o cómo cuidar tu paz.”
           </div>
         )}
@@ -129,10 +132,10 @@ export const ChatView: React.FC<ChatViewProps> = ({ state, onAddChatMessages, on
             className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
           >
             <div
-              className={`max-w-[86%] rounded-2xl px-4 py-3 text-sm leading-relaxed whitespace-pre-line ${
+              className={`max-w-[88%] px-4 py-3.5 text-[15px] leading-[1.55] whitespace-pre-line ${
                 msg.role === 'user'
-                  ? 'bg-[#7A2348] text-[#FBF6EC] border border-[#E9BD55]/25'
-                  : 'bg-[#2B1730]/80 text-[#FBF6EC]/95 border border-white/10'
+                  ? 'rounded-2xl bg-[#7A2348] text-[#FBF6EC] border border-[#E9BD55]/35 shadow-md'
+                  : 'letter-card'
               }`}
             >
               {msg.text}
@@ -141,15 +144,13 @@ export const ChatView: React.FC<ChatViewProps> = ({ state, onAddChatMessages, on
         ))}
 
         {loading && (
-          <div className="flex justify-start">
-            <div className="rounded-2xl px-4 py-3 text-xs text-[#E9BD55] bg-[#2B1730]/60">
-              Doña Rosa está escribiendo con calma...
-            </div>
+          <div className="letter-card max-w-[88%] px-4 py-2">
+            <ShufflingReadingSkeleton message="Doña Rosa está barajando tus cartas…" />
           </div>
         )}
 
         {errorMsg && (
-          <div className="rounded-xl bg-[#7A2348]/70 text-[#F7DC91] text-xs px-3 py-2">
+          <div className="rounded-xl bg-[#7A2348]/80 border border-[#E9BD55]/40 text-[#FBF6EC] text-[14px] px-4 py-3">
             {errorMsg}
           </div>
         )}
@@ -159,34 +160,34 @@ export const ChatView: React.FC<ChatViewProps> = ({ state, onAddChatMessages, on
 
       {/* Composer */}
       {canSend ? (
-        <form onSubmit={handleSend} className="p-3 border-t border-white/10 bg-[#2B1730]/55 flex items-center gap-2 shrink-0">
+        <form onSubmit={handleSend} className="p-3.5 border-t border-[#E9BD55]/20 bg-[#1E0F24]/60 flex items-center gap-2.5 shrink-0">
           <input
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Escribe tu pregunta sobre tarot, astros o paz..."
             maxLength={500}
-            className="flex-1 rounded-xl bg-[#2B1730] border border-[#E9BD55]/30 px-4 py-3 text-sm text-[#FBF6EC] placeholder:text-[#FBF6EC]/40 focus:outline-none focus:border-[#E9BD55]"
+            className="flex-1 rounded-xl bg-[#1E0F24]/85 border border-[#E9BD55]/35 px-4 py-3.5 text-[15px] text-[#FBF6EC] placeholder:text-[#FBF6EC]/60 focus:outline-none focus:border-[#E9BD55]"
           />
           <button
             type="submit"
             disabled={!input.trim() || loading}
             aria-label="Enviar pregunta"
-            className="w-12 h-12 rounded-xl bg-[#E9BD55] text-[#2B1730] flex items-center justify-center hover:bg-[#F7DC91] disabled:opacity-40 shrink-0"
+            className="btn-gold w-13 !min-w-[52px] !min-h-[52px] flex items-center justify-center shrink-0"
           >
-            <Send className="w-5 h-5" />
+            <Send strokeWidth={1.8} className="w-5 h-5" />
           </button>
         </form>
       ) : (
-        <div className="p-4 border-t border-white/10 bg-[#2B1730]/75 text-center space-y-2 shrink-0">
-          <p className="text-xs text-[#FBF6EC]/85 flex items-center justify-center gap-1.5">
-            <Lock className="w-3.5 h-3.5 text-[#E9BD55]" />
+        <div className="p-5 border-t border-[#E9BD55]/20 bg-[#1E0F24]/70 text-center space-y-3 shrink-0">
+          <p className="text-[15px] text-[#FBF6EC]/95 flex items-center justify-center gap-2">
+            <Lock strokeWidth={1.6} className="w-4 h-4 text-[#E9BD55]" />
             <span>Ya usaste tus preguntas gratuitas.</span>
           </p>
           <button
             type="button"
             onClick={onGoToCandados}
-            className="px-5 py-2.5 rounded-xl bg-[#E9BD55] text-[#2B1730] font-semibold text-xs hover:bg-[#F7DC91] min-h-[42px]"
+            className="btn-gold px-6"
           >
             Ver Pack de 5 preguntas o Pase Completo
           </button>

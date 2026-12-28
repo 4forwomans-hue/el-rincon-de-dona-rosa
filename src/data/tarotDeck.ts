@@ -1,3 +1,11 @@
+export const DONA_ROSA_PHOTO_URL =
+  'https://tu-2027-en-cartas.vercel.app/assets/cartas/dona-rosa-512.webp';
+
+export function cardImageUrl(id: number): string {
+  const safeId = Math.max(0, Math.min(77, Math.floor(id)));
+  return `https://tu-2027-en-cartas.vercel.app/assets/cartas/${String(safeId).padStart(2, '0')}.webp`;
+}
+
 export interface TarotCard {
   id: number;
   name: string;

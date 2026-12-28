@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { Lock, History, Sparkles, ArrowLeft } from 'lucide-react';
+import { Lock, History, ArrowLeft } from 'lucide-react';
 import { TAROT_DECK, type TarotCard } from '../data/tarotDeck';
 import { getZodiacFromBirthDate } from '../utils/astronomy';
 import { getTodayKey, isProductUnlocked } from '../utils/helpers';
 import type { AppState, ReadingHistoryItem } from '../types/app';
+import { EightPointStar, PapelPicadoStrip, ShufflingReadingSkeleton } from './Ornaments';
 import { TarotCardVisual } from './TarotCardVisual';
 
 interface TiradasViewProps {
@@ -180,44 +181,46 @@ export const TiradasView: React.FC<TiradasViewProps> = ({ state, onSaveReading, 
   };
 
   return (
-    <div className="space-y-6 pb-6">
-      <div className="flex items-center justify-between gap-3">
+    <div className="space-y-6 pb-8">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="font-serif text-2xl font-semibold">Tiradas de Tarot</h1>
-          <p className="text-xs text-[#FBF6EC]/70">
+          <h1 className="font-serif text-[26px] font-semibold text-[#FBF6EC]">Tiradas de Tarot</h1>
+          <p className="text-[15px] text-[#FBF6EC]/90">
             Elige una tirada para reflexionar con calma junto a Doña Rosa.
           </p>
         </div>
         <button
           type="button"
           onClick={() => setShowHistory((v) => !v)}
-          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#371E3E] border border-[#E9BD55]/30 text-xs text-[#E9BD55] min-h-[40px] shrink-0"
+          className="btn-outline-gold px-4 !min-h-[44px] !text-[14px] inline-flex items-center gap-2 shrink-0"
         >
-          <History className="w-4 h-4" />
+          <History strokeWidth={1.6} className="w-4 h-4 text-[#E9BD55]" />
           <span>{showHistory ? 'Ver tiradas' : `Historial (${state.readingHistory.length})`}</span>
         </button>
       </div>
 
       {showHistory ? (
-        <div className="space-y-4">
+        <div className="space-y-5">
           {state.readingHistory.length === 0 ? (
-            <div className="rounded-3xl bg-[#371E3E] border border-[#E9BD55]/20 p-6 text-center text-sm text-[#FBF6EC]/75">
+            <div className="glass-card p-8 text-center text-[15px] text-[#FBF6EC]/90">
               Aún no guardas tiradas en este dispositivo.
             </div>
           ) : (
             state.readingHistory.map((item) => (
-              <article key={item.id} className="rounded-3xl bg-[#371E3E] border border-[#E9BD55]/20 p-5 space-y-2">
+              <article key={item.id} className="glass-card p-6 space-y-3">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 className="font-serif font-semibold text-base text-[#FBF6EC]">{item.spreadType}</h3>
-                  <span className="text-xs text-[#E9BD55]">{item.date} · {item.theme}</span>
+                  <h3 className="font-serif font-semibold text-[20px] text-[#FBF6EC]">{item.spreadType}</h3>
+                  <span className="text-[13px] text-[#F7DC91]">{item.date} · {item.theme}</span>
                 </div>
-                <p className="text-xs text-[#FBF6EC]/75 italic">“{item.question}”</p>
-                <p className="text-xs text-[#F7DC91]">
+                <p className="text-[14px] text-[#FBF6EC]/90 italic">“{item.question}”</p>
+                <p className="text-[13px] text-[#F7DC91]">
                   {item.cards.map((c) => `${c.position}: ${c.name}${c.reversed ? ' (inv.)' : ''}`).join(' · ')}
                 </p>
-                <p className="text-sm text-[#FBF6EC]/90 leading-relaxed pt-2 border-t border-white/10 whitespace-pre-line">
-                  {item.readingText}
-                </p>
+                <div className="letter-card p-4 mt-2">
+                  <p className="text-[15px] text-[#2B1730] leading-[1.55] whitespace-pre-line">
+                    {item.readingText}
+                  </p>
+                </div>
               </article>
             ))
           )}
@@ -233,17 +236,19 @@ export const TiradasView: React.FC<TiradasViewProps> = ({ state, onSaveReading, 
                     key={spread.id}
                     type="button"
                     onClick={() => handleChooseSpread(spread)}
-                    className="rounded-3xl bg-[#371E3E] border border-[#E9BD55]/25 hover:border-[#E9BD55]/70 p-5 text-left transition-all flex flex-col justify-between gap-3 min-h-[124px]"
+                    className="glass-card hover:border-[#F7DC91] p-5 text-left transition-all flex flex-col justify-between gap-3 min-h-[132px] active:scale-[0.98]"
                   >
                     <div className="flex items-start justify-between gap-2">
-                      <h3 className="font-serif text-lg font-semibold leading-snug">{spread.title}</h3>
+                      <h3 className="font-serif text-[20px] font-semibold leading-snug text-[#FBF6EC]">
+                        {spread.title}
+                      </h3>
                       {unlocked ? (
-                        <Sparkles className="w-4 h-4 text-[#E9BD55] shrink-0 mt-1" />
+                        <EightPointStar size={16} className="text-[#E9BD55] mt-1" />
                       ) : (
-                        <Lock className="w-4 h-4 text-[#E9BD55] shrink-0 mt-1" />
+                        <Lock strokeWidth={1.6} className="w-5 h-5 text-[#E9BD55] shrink-0 mt-1" />
                       )}
                     </div>
-                    <p className="text-xs text-[#FBF6EC]/75">
+                    <p className="text-[14px] text-[#FBF6EC]/90">
                       {spread.freeDaily
                         ? freeOneCardAvailable
                           ? 'Gratis disponible hoy'
@@ -261,72 +266,71 @@ export const TiradasView: React.FC<TiradasViewProps> = ({ state, onSaveReading, 
           )}
 
           {phase === 'form' && selectedSpread && (
-            <form onSubmit={handleStartShuffle} className="rounded-3xl bg-[#371E3E] border border-[#E9BD55]/30 p-6 space-y-5 max-w-xl mx-auto">
-              <button
-                type="button"
-                onClick={() => setPhase('select')}
-                className="inline-flex items-center gap-1.5 text-xs text-[#E9BD55] hover:underline"
-              >
-                <ArrowLeft className="w-3.5 h-3.5" /> Elegir otra tirada
-              </button>
-              <div>
-                <h2 className="font-serif text-xl font-semibold">{selectedSpread.title}</h2>
-                <p className="text-xs text-[#FBF6EC]/70 mt-1">Respira hondo y escribe tu intención o pregunta (máx. 300 caracteres).</p>
+            <form onSubmit={handleStartShuffle} className="glass-card overflow-hidden max-w-xl mx-auto">
+              <PapelPicadoStrip />
+              <div className="p-6 space-y-5">
+                <button
+                  type="button"
+                  onClick={() => setPhase('select')}
+                  className="inline-flex items-center gap-1.5 text-[14px] text-[#F7DC91] hover:underline"
+                >
+                  <ArrowLeft strokeWidth={1.6} className="w-4 h-4" /> Elegir otra tirada
+                </button>
+                <div>
+                  <h2 className="font-serif text-[24px] font-semibold text-[#FBF6EC]">{selectedSpread.title}</h2>
+                  <p className="text-[15px] text-[#FBF6EC]/90 mt-1">
+                    Respira hondo y escribe tu intención o pregunta (máx. 300 caracteres).
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {THEMES.map((th) => (
+                    <button
+                      key={th}
+                      type="button"
+                      onClick={() => setTheme(th)}
+                      className={`px-4 py-2 rounded-xl text-[14px] font-medium transition-colors min-h-[42px] ${
+                        theme === th
+                          ? 'bg-[#E9BD55] text-[#2B1730]'
+                          : 'bg-white/10 text-[#FBF6EC] hover:bg-white/15'
+                      }`}
+                    >
+                      {th}
+                    </button>
+                  ))}
+                </div>
+                <div>
+                  <textarea
+                    value={question}
+                    onChange={(e) => setQuestion(e.target.value.slice(0, 300))}
+                    rows={3}
+                    placeholder="Ej. ¿Qué me invita a cuidar esta semana en mi corazón?"
+                    className="w-full rounded-2xl bg-[#1E0F24]/75 border border-[#E9BD55]/35 px-4 py-3 text-[15px] text-[#FBF6EC] placeholder:text-[#FBF6EC]/60 focus:outline-none focus:border-[#E9BD55]"
+                  />
+                  <p className="text-[13px] text-right text-[#FBF6EC]/85 mt-1 tabular-nums">
+                    {question.length}/300
+                  </p>
+                </div>
+                <button type="submit" className="btn-gold w-full">
+                  Barajar cartas
+                </button>
               </div>
-              <div className="flex flex-wrap gap-2">
-                {THEMES.map((th) => (
-                  <button
-                    key={th}
-                    type="button"
-                    onClick={() => setTheme(th)}
-                    className={`px-3.5 py-2 rounded-xl text-xs font-medium transition-colors min-h-[38px] ${
-                      theme === th
-                        ? 'bg-[#E9BD55] text-[#2B1730]'
-                        : 'bg-[#2B1730] text-[#FBF6EC]/80 hover:bg-white/10'
-                    }`}
-                  >
-                    {th}
-                  </button>
-                ))}
-              </div>
-              <div>
-                <textarea
-                  value={question}
-                  onChange={(e) => setQuestion(e.target.value.slice(0, 300))}
-                  rows={3}
-                  placeholder="Ej. ¿Qué me invita a cuidar esta semana en mi corazón?"
-                  className="w-full rounded-2xl bg-[#2B1730] border border-[#E9BD55]/30 px-4 py-3 text-sm text-[#FBF6EC] placeholder:text-[#FBF6EC]/35 focus:outline-none focus:border-[#E9BD55]"
-                />
-                <p className="text-[11px] text-right text-[#FBF6EC]/55 mt-1 tabular-nums">
-                  {question.length}/300
-                </p>
-              </div>
-              <button
-                type="submit"
-                className="w-full py-3.5 rounded-xl bg-[#E9BD55] text-[#2B1730] font-semibold text-sm hover:bg-[#F7DC91] transition-colors min-h-[48px]"
-              >
-                Barajar cartas
-              </button>
             </form>
           )}
 
           {phase === 'shuffling' && (
-            <div className="rounded-3xl bg-[#371E3E] border border-[#E9BD55]/30 p-10 text-center space-y-5">
-              <div className="flex justify-center">
-                <div className="w-28 h-40 rounded-2xl bg-gradient-to-br from-[#7A2348] to-[#2B1730] border-2 border-[#E9BD55] shadow-2xl animate-shuffle" />
+            <div className="glass-card p-10">
+              <div className="letter-card max-w-sm mx-auto p-6">
+                <ShufflingReadingSkeleton message="Doña Rosa está barajando tus cartas…" />
               </div>
-              <p className="font-serif text-lg text-[#E9BD55]">Barajando con calma tu mazo...</p>
             </div>
           )}
 
           {(phase === 'pick' || phase === 'result') && selectedSpread && (
             <div className="space-y-6">
               <div className="text-center space-y-1">
-                <h2 className="font-serif text-xl font-semibold">{selectedSpread.title}</h2>
-                <p className="text-xs text-[#FBF6EC]/75">
-                  {phase === 'pick'
-                    ? 'Toca cada carta para revelarla.'
-                    : 'Lectura lista para reflexionar.'}
+                <h2 className="font-serif text-[24px] font-semibold text-[#FBF6EC]">{selectedSpread.title}</h2>
+                <p className="text-[15px] text-[#FBF6EC]/90">
+                  {phase === 'pick' ? 'Toca cada carta para revelarla.' : 'Lectura lista para reflexionar.'}
                 </p>
               </div>
 
@@ -349,7 +353,7 @@ export const TiradasView: React.FC<TiradasViewProps> = ({ state, onSaveReading, 
                   <button
                     type="button"
                     onClick={handleRevealAll}
-                    className="px-5 py-2.5 rounded-xl bg-[#E9BD55]/15 border border-[#E9BD55]/45 text-[#E9BD55] text-xs font-semibold hover:bg-[#E9BD55]/25 min-h-[42px]"
+                    className="btn-outline-gold px-6"
                   >
                     Revelar todas las cartas
                   </button>
@@ -357,34 +361,35 @@ export const TiradasView: React.FC<TiradasViewProps> = ({ state, onSaveReading, 
               )}
 
               {phase === 'result' && (
-                <section className="rounded-3xl bg-[#371E3E] border border-[#E9BD55]/30 p-6 space-y-4">
-                  <h3 className="font-serif text-lg font-semibold text-[#E9BD55]">
+                <section className="letter-card p-6 space-y-4">
+                  <h3 className="font-serif text-[22px] font-semibold text-[#7A2348] flex items-center gap-2">
+                    <EightPointStar size={14} className="text-[#C99A2E]" />
                     Mensaje de Doña Rosa
                   </h3>
                   {loading ? (
-                    <p className="text-sm text-[#FBF6EC]/80">Doña Rosa está leyendo tus cartas con cariño...</p>
+                    <ShufflingReadingSkeleton />
                   ) : errorMsg ? (
-                    <div className="space-y-2">
-                      <p className="text-sm text-[#F7DC91]">{errorMsg}</p>
+                    <div className="space-y-3">
+                      <p className="text-[15px] text-[#7A2348]">{errorMsg}</p>
                       <button
                         type="button"
                         onClick={() => void fetchReading(drawn)}
-                        className="px-4 py-2 rounded-xl bg-[#E9BD55] text-[#2B1730] text-xs font-semibold min-h-[40px]"
+                        className="btn-gold px-6"
                       >
                         Intentar de nuevo
                       </button>
                     </div>
                   ) : (
-                    <p className="text-sm text-[#FBF6EC]/90 leading-relaxed whitespace-pre-line">
+                    <p className="text-[16px] text-[#2B1730] leading-[1.6] whitespace-pre-line">
                       {readingText}
                     </p>
                   )}
 
-                  <div className="pt-3 border-t border-white/10">
+                  <div className="pt-4 border-t border-[#7A2348]/20">
                     <button
                       type="button"
                       onClick={() => setPhase('select')}
-                      className="px-5 py-2.5 rounded-xl bg-[#7A2348] border border-[#E9BD55]/40 text-[#FBF6EC] text-xs font-semibold hover:bg-[#8A3FB0] min-h-[42px]"
+                      className="btn-gold px-6"
                     >
                       Volver a tiradas
                     </button>

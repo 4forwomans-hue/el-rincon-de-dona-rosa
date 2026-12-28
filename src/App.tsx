@@ -603,20 +603,20 @@ export default function App() {
   void ALEBRIJE_ORNAMENTS;
 
   return (
-    <div className="min-h-screen bg-[#2B1730] text-[#FBF6EC] flex flex-col">
+    <div className="starry-canvas text-[#FBF6EC] flex flex-col">
       <OfflineIndicator />
 
-      {/* Clean 3-zone top bar on desktop; compact bar on mobile */}
-      <header className="sticky top-0 z-30 bg-[#2B1730]/92 backdrop-blur-md border-b border-white/10">
+      {/* Clean top bar with dark glass aesthetic */}
+      <header className="sticky top-0 z-30 bg-[#1E0F24]/82 backdrop-blur-md border-b border-[#E9BD55]/20">
         <div className="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between gap-6">
           <div className="flex items-center gap-2.5 shrink-0">
             <BrandLogo variant={state.selectedLogo} size={32} />
-            <span className="font-serif text-base sm:text-lg font-semibold whitespace-nowrap">
+            <span className="font-serif text-[17px] sm:text-[18px] font-semibold whitespace-nowrap text-[#FBF6EC]">
               {t('brand')}
             </span>
           </div>
 
-          <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-[#FBF6EC]/75">
+          <nav className="hidden md:flex items-center gap-6 text-[15px] font-medium text-[#FBF6EC]/85">
             {navItems.map((item) => (
               <button
                 key={item.id}
@@ -624,7 +624,7 @@ export default function App() {
                 onClick={() => setActiveTab(item.id)}
                 className={`whitespace-nowrap shrink-0 pb-0.5 transition-colors border-b-2 ${
                   activeTab === item.id
-                    ? 'text-[#E9BD55] border-[#E9BD55]'
+                    ? 'text-[#F7DC91] border-[#E9BD55]'
                     : 'border-transparent hover:text-[#FBF6EC]'
                 }`}
               >
@@ -644,80 +644,81 @@ export default function App() {
       </header>
 
       {toast && (
-        <div className="fixed top-16 left-1/2 -translate-x-1/2 z-40 px-4 py-2.5 rounded-2xl bg-[#7A2348] border border-[#E9BD55]/60 text-xs text-[#FBF6EC] shadow-xl max-w-[92vw] text-center animate-fade-up">
+        <div className="fixed top-16 left-1/2 -translate-x-1/2 z-40 px-4 py-2.5 rounded-2xl bg-[#7A2348] border border-[#E9BD55]/70 text-[14px] text-[#FBF6EC] shadow-xl max-w-[92vw] text-center animate-fade-up">
           {toast}
         </div>
       )}
 
-      {/* Main Content */}
-      <main className="flex-1 w-full max-w-6xl mx-auto px-4 pt-5 pb-24 md:pb-10">
-        {activeTab === 'inicio' && (
-          <HomeView
-            state={state}
-            onRevealDailyCard={handleRevealDailyCard}
-            onLightCandle={handleLightCandle}
-            onOpenChest={handleOpenChest}
-            onShareReward={handleShareReward}
-            onFeedAlebrije={() => careAlebrije('feed')}
-            onWaterAlebrije={() => careAlebrije('water')}
-            onInviteCopy={() => {
-              trackPixelEvent('InvitarAmiga', country);
-              showToast('Enlace personal copiado. Compártelo con tu amiga.');
-              // Ensure ref reward constant is documented cleanly
-              void PETALS_INVITE_FRIEND;
-            }}
-            onRequestNotifications={() => void handleRequestNotifications()}
-            loadingDaily={loadingDaily}
-            onGoToShop={() => setActiveTab('tienda')}
-          />
-        )}
+      {/* Main Content with smooth fade + slide tab transitions */}
+      <main className="relative z-10 flex-1 w-full max-w-6xl mx-auto px-4 pt-6 pb-24 md:pb-10">
+        <div key={activeTab} className="animate-tab-enter">
+          {activeTab === 'inicio' && (
+            <HomeView
+              state={state}
+              onRevealDailyCard={handleRevealDailyCard}
+              onLightCandle={handleLightCandle}
+              onOpenChest={handleOpenChest}
+              onShareReward={handleShareReward}
+              onFeedAlebrije={() => careAlebrije('feed')}
+              onWaterAlebrije={() => careAlebrije('water')}
+              onInviteCopy={() => {
+                trackPixelEvent('InvitarAmiga', country);
+                showToast('Enlace personal copiado. Compártelo con tu amiga.');
+                void PETALS_INVITE_FRIEND;
+              }}
+              onRequestNotifications={() => void handleRequestNotifications()}
+              loadingDaily={loadingDaily}
+              onGoToShop={() => setActiveTab('tienda')}
+            />
+          )}
 
-        {activeTab === 'tiradas' && (
-          <TiradasView
-            state={state}
-            onSaveReading={handleSaveReading}
-            onGoToCandados={() => setActiveTab('candados')}
-          />
-        )}
+          {activeTab === 'tiradas' && (
+            <TiradasView
+              state={state}
+              onSaveReading={handleSaveReading}
+              onGoToCandados={() => setActiveTab('candados')}
+            />
+          )}
 
-        {activeTab === 'chat' && (
-          <ChatView
-            state={state}
-            onAddChatMessages={handleAddChatMessages}
-            onGoToCandados={() => setActiveTab('candados')}
-          />
-        )}
+          {activeTab === 'chat' && (
+            <ChatView
+              state={state}
+              onAddChatMessages={handleAddChatMessages}
+              onGoToCandados={() => setActiveTab('candados')}
+            />
+          )}
 
-        {activeTab === 'candados' && (
-          <CandadosView
-            state={state}
-            onRedeemCode={handleRedeemCode}
-            onUpdateBirthMeta={(time, city) => {
-              setState((prev) => ({
-                ...prev,
-                profile: prev.profile ? { ...prev.profile, birthTime: time, birthCity: city } : null,
-              }));
-            }}
-            onGoToTiradas={() => setActiveTab('tiradas')}
-            onGoToChat={() => setActiveTab('chat')}
-          />
-        )}
+          {activeTab === 'candados' && (
+            <CandadosView
+              state={state}
+              onRedeemCode={handleRedeemCode}
+              onUpdateBirthMeta={(time, city) => {
+                setState((prev) => ({
+                  ...prev,
+                  profile: prev.profile ? { ...prev.profile, birthTime: time, birthCity: city } : null,
+                }));
+              }}
+              onGoToTiradas={() => setActiveTab('tiradas')}
+              onGoToChat={() => setActiveTab('chat')}
+            />
+          )}
 
-        {activeTab === 'tienda' && (
-          <TiendaView
-            state={state}
-            onRedeemShopItem={handleRedeemShopItem}
-            onBuyOrnament={handleBuyOrnament}
-            onToggleOrnament={handleToggleOrnament}
-          />
-        )}
+          {activeTab === 'tienda' && (
+            <TiendaView
+              state={state}
+              onRedeemShopItem={handleRedeemShopItem}
+              onBuyOrnament={handleBuyOrnament}
+              onToggleOrnament={handleToggleOrnament}
+            />
+          )}
+        </div>
 
         {/* Legal Footer on every screen */}
-        <footer className="mt-10 pt-6 border-t border-white/10 text-center space-y-3 text-xs text-[#FBF6EC]/60">
-          <p className="max-w-2xl mx-auto leading-relaxed">
+        <footer className="mt-10 pt-6 border-t border-[#E9BD55]/20 text-center space-y-3 text-[13px] text-[#FBF6EC]/85">
+          <p className="max-w-2xl mx-auto leading-[1.5]">
             {t('legalFooterNotice')}
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-4 text-[#E9BD55]/85">
+          <div className="flex flex-wrap items-center justify-center gap-5 text-[#F7DC91]">
             <button type="button" onClick={() => setLegalPage('terminos')} className="hover:underline">
               {t('legal.terms')}
             </button>
@@ -736,7 +737,7 @@ export default function App() {
                 window.history.pushState({}, '', '/admin');
                 setIsAdminRoute(true);
               }}
-              className="text-[#FBF6EC]/45 hover:text-[#E9BD55]"
+              className="text-[#FBF6EC]/85 hover:text-[#F7DC91]"
             >
               Admin
             </button>
@@ -744,8 +745,8 @@ export default function App() {
         </footer>
       </main>
 
-      {/* Mobile Bottom Fixed Navigation (within 15% sticky height cap) */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#2B1730]/95 backdrop-blur-md border-t border-[#E9BD55]/20 pb-safe">
+      {/* Mobile Bottom Fixed Navigation — dark glass with glowing active gold dot */}
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#1E0F24]/88 backdrop-blur-md border-t border-[#E9BD55]/25 pb-safe">
         <div className="grid grid-cols-5 items-center h-16">
           {navItems.map((item) => {
             const active = activeTab === item.id;
@@ -754,14 +755,20 @@ export default function App() {
                 key={item.id}
                 type="button"
                 onClick={() => setActiveTab(item.id)}
-                className={`flex flex-col items-center justify-center gap-0.5 min-h-[48px] transition-colors ${
-                  active ? 'text-[#E9BD55]' : 'text-[#FBF6EC]/65'
+                className={`relative flex flex-col items-center justify-center gap-0.5 min-h-[48px] transition-colors ${
+                  active ? 'text-[#E9BD55]' : 'text-[#FBF6EC]/70 hover:text-[#FBF6EC]'
                 }`}
               >
                 {item.icon}
-                <span className="text-[10px] font-medium tracking-tight truncate max-w-[68px]">
+                <span className="text-[11px] font-medium tracking-tight truncate max-w-[68px]">
                   {item.label}
                 </span>
+                {active && (
+                  <span
+                    className="w-1.5 h-1.5 rounded-full bg-[#F7DC91] shadow-[0_0_8px_#E9BD55] mt-0.5"
+                    aria-hidden="true"
+                  />
+                )}
               </button>
             );
           })}
