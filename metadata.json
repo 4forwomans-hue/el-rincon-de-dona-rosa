@@ -1,0 +1,6 @@
+{
+  "name": "El Rincón de Doña Rosa",
+  "description": "Tarot, astrología, numerología, tu ángel del día y tu alebrije espiritual para reflexión y autoconocimiento.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

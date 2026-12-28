@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="El Rincón de Doña Rosa - Logo A">
+  <defs>
+    <radialGradient id="bgA" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#7A2348"/>
+      <stop offset="65%" stop-color="#4A1A3A"/>
+      <stop offset="100%" stop-color="#2B1730"/>
+    </radialGradient>
+    <linearGradient id="goldA" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7DC91"/>
+      <stop offset="50%" stop-color="#E9BD55"/>
+      <stop offset="100%" stop-color="#C8962E"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="50%" cy="32%" r="28%">
+      <stop offset="0%" stop-color="#FBF6EC" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#E9BD55" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#E9BD55" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="256" cy="256" r="244" fill="url(#bgA)" stroke="url(#goldA)" stroke-width="10"/>
+  <circle cx="256" cy="256" r="218" fill="none" stroke="url(#goldA)" stroke-width="2" stroke-dasharray="6 10" opacity="0.65"/>
+  <circle cx="256" cy="170" r="140" fill="url(#glowA)"/>
+  <!-- Tiny stars -->
+  <path d="M138 142l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#F7DC91"/>
+  <path d="M374 150l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#F7DC91"/>
+  <circle cx="164" cy="212" r="3" fill="#E9BD55" opacity="0.8"/>
+  <circle cx="348" cy="212" r="3" fill="#E9BD55" opacity="0.8"/>
+  <!-- Candle flame -->
+  <path d="M256 96c22 30 34 52 34 74 0 22-15 36-34 36s-34-14-34-36c0-22 12-44 34-74z" fill="url(#goldA)"/>
+  <path d="M256 128c11 16 16 28 16 39 0 11-7 19-16 19s-16-8-16-19c0-11 5-23 16-39z" fill="#FBF6EC"/>
+  <!-- Wick -->
+  <rect x="253" y="198" width="6" height="18" rx="3" fill="#2B1730"/>
+  <!-- Candle body -->
+  <rect x="224" y="214" width="64" height="118" rx="10" fill="none" stroke="url(#goldA)" stroke-width="7"/>
+  <path d="M224 236c12 10 22 4 32 10s20 2 32-8" fill="none" stroke="url(#goldA)" stroke-width="5" stroke-linecap="round"/>
+  <!-- Rose cradling the candle base -->
+  <g transform="translate(256 338)" fill="none" stroke="url(#goldA)" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Leaves -->
+    <path d="M-36 10c-38-18-76-12-94 14 26 24 62 24 94 0z" fill="#2B1730"/>
+    <path d="M36 10c38-18 76-12 94 14-26 24-62 24-94 0z" fill="#2B1730"/>
+    <path d="M-112 21c22-4 46-4 70-2"/>
+    <path d="M112 21c-22-4-46-4-70-2"/>
+    <!-- Outer rose petals -->
+    <path d="M0-28c-22-26-66-16-66 18 0 32 34 54 66 64 32-10 66-32 66-64 0-34-44-44-66-18z" fill="#7A2348"/>
+    <path d="M0-14c-16-14-42-6-42 18 0 22 22 36 42 42 20-6 42-20 42-42 0-24-26-32-42-18z" fill="#4A1A3A"/>
+    <!-- Inner spiral -->
+    <path d="M0-4c-10-4-16 6-12 16 4 10 18 12 24 2 6-10-2-22-14-18"/>
+    <path d="M0 10c4-4 4-8 0-10"/>
+  </g>
+</svg>
