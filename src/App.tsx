@@ -120,9 +120,9 @@ export default function App() {
     };
   }, []);
 
-  const showToast = (msg: string) => {
+  const showToast = (msg: string, ms = 3200) => {
     setToast(msg);
-    setTimeout(() => setToast(''), 3200);
+    setTimeout(() => setToast(''), ms);
   };
 
   // Código que llega por enlace (?codigo=XXXX): se guarda y se canjea al terminar el registro
@@ -507,7 +507,11 @@ export default function App() {
     handleRedeemCode(pending).then((r) => {
       if (r.ok) {
         setActiveTab('candados');
-        showToast(r.message);
+        if (r.message.startsWith('¡Regalo')) {
+          showToast('🎁 ¡Tu regalo está activo: 7 días del Pase Completo! Tu guía "Tu 2027 en Cartas" llegó a tu correo.', 9000);
+        } else {
+          showToast(r.message, 6000);
+        }
       }
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
