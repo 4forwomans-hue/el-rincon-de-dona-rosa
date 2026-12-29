@@ -3,6 +3,7 @@ import express from 'express';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { GoogleGenAI } from '@google/genai';
+import { findProductByCode } from './server/codes';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -37,7 +38,7 @@ CRISIS (prioridad absoluta): si la usuaria habla de hacerse daño, de quitarse l
 - Cualquier país: el número de emergencias local (911 en varios países).
 No hagas tiradas en ese momento.
 
-FORMATO: respuestas de 60 a 150 palabras, salvo las lecturas completas. Cierra con una pregunta para reflexionar o un pequeño paso práctico.`;
+FORMATO: texto simple, sin markdown (no uses asteriscos, almohadillas ni listas con guiones). Respuestas de 60 a 150 palabras, salvo las lecturas completas. Cierra con una pregunta para reflexionar o un pequeño paso práctico.`;
 
 const CRISIS_LINES: Record<string, string> = {
   MX: 'México: Línea de la Vida 800 911 2000 (emergencias 911).',
@@ -64,18 +65,33 @@ function classifyTopic(text: string): string {
 
 function formatErrorResponse(err: unknown) {
   const status = typeof (err as { status?: number })?.status === 'number' ? (err as { status: number }).status : 500;
-  const rawMessage = err instanceof Error ? err.message : 'Error al conectar con el servidor.';
-  return { status: status >= 400 && status < 600 ? status : 500, error: rawMessage };
+  return { status: status >= 400 && status < 600 ? status : 500, error: 'Doña Rosa está preparando sus velas. Inténtalo de nuevo en unos minutos, mija.' };
+}
+
+function cleanText(raw?: string): string {
+  return (raw || '')
+    .replace(/\*\*(.+?)\*\*/g, '$1')
+    .replace(/(^|\s)\*(\S[^*]*?)\*/g, '$1$2')
+    .replace(/^#{1,6}\s+/gm, '')
+    .trim();
 }
 
 const app = express();
 app.use(express.json({ limit: '1mb' }));
 
+app.post('/api/redeem', (req, res) => {
+  const code = String((req.body as { code?: unknown })?.code || '').trim().toUpperCase().slice(0, 40);
+  if (!code) return res.status(400).json({ ok: false });
+  const productId = findProductByCode(code);
+  if (!productId) return res.status(404).json({ ok: false });
+  return res.json({ ok: true, productId });
+});
+
 app.post('/api/chat', async (req, res) => {
   try {
     if (!process.env.GEMINI_API_KEY) {
       return res.status(503).json({
-        error: 'El servicio de guía espiritual no está configurado en este momento. Verifica la clave GEMINI_API_KEY en Settings > Secrets.',
+        error: 'Doña Rosa está preparando sus velas. Inténtalo de nuevo en unos minutos, mija.',
       });
     }
 
@@ -130,7 +146,7 @@ app.post('/api/chat', async (req, res) => {
       store: false,
     });
 
-    const reply = interaction.output_text?.trim();
+    const reply = cleanText(interaction.output_text);
     if (!reply) {
       return res.status(502).json({ error: 'Doña Rosa se quedó pensativa un momento. Inténtalo de nuevo, mija.' });
     }
@@ -150,7 +166,7 @@ app.post('/api/reading', async (req, res) => {
   try {
     if (!process.env.GEMINI_API_KEY) {
       return res.status(503).json({
-        error: 'No se pudo generar la lectura en este momento. Verifica GEMINI_API_KEY en Settings > Secrets.',
+        error: 'Doña Rosa está preparando sus velas. Inténtalo de nuevo en unos minutos, mija.',
       });
     }
 
@@ -220,7 +236,7 @@ Redacta entre 180 y 320 palabras organizadas en subtítulos sencillos (sin aster
       store: false,
     });
 
-    const text = interaction.output_text?.trim();
+    const text = cleanText(interaction.output_text);
     if (!text) {
       return res.status(502).json({ error: 'No se pudo obtener respuesta de las cartas. Intenta de nuevo.' });
     }
@@ -232,6 +248,8 @@ Redacta entre 180 y 320 palabras organizadas en subtítulos sencillos (sin aster
     return res.status(status).json({ error });
   }
 });
+
+export default app;
 
 async function startServer() {
   if (process.env.NODE_ENV === 'production') {
@@ -254,7 +272,9 @@ async function startServer() {
   });
 }
 
-startServer().catch((err) => {
-  console.error('Failed to start server:', err);
-  process.exit(1);
-});
+if (!process.env.VERCEL) {
+  startServer().catch((err) => {
+    console.error('Failed to start server:', err);
+    process.exit(1);
+  });
+}

@@ -169,7 +169,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
               <div className="flex items-center gap-1.5">
                 <Flame strokeWidth={1.6} className={`w-5 h-5 ${candleLitToday ? 'text-[#E9BD55]' : 'text-[#FBF6EC]/85'}`} />
                 <AnimatedNumber value={state.candleStreak} className="font-semibold text-[#FBF6EC]" />
-                <span className="text-[13px] text-[#FBF6EC]/90">días</span>
+                <span className="text-[13px] text-[#FBF6EC]/90">{state.candleStreak === 1 ? 'día' : 'días'}</span>
               </div>
               <button
                 type="button"
@@ -203,7 +203,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
               />
               {candleLitToday ? (
                 <p className="text-[14px] text-[#F7DC91]">
-                  Tu vela brilla · {state.candleStreak} {t('home.streakDays')}
+                  Tu vela brilla · {state.candleStreak} {state.candleStreak === 1 ? 'día seguido' : t('home.streakDays')}
                 </p>
               ) : (
                 <button

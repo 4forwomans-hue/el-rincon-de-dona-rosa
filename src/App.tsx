@@ -8,7 +8,6 @@ import {
   PETALS_INVITE_FRIEND,
   PETALS_SHARE_CARD,
   SHOP_ITEMS,
-  UNLOCK_CODES,
 } from './config/constants';
 import { t } from './config/i18n';
 import { getCardById } from './data/tarotDeck';
@@ -382,12 +381,27 @@ export default function App() {
     trackPixelEvent('ChatPregunta', country, { topic });
   };
 
-  const handleRedeemCode = (rawCode: string): { ok: boolean; message: string } => {
+  const handleRedeemCode = async (rawCode: string): Promise<{ ok: boolean; message: string }> => {
     const code = rawCode.trim().toUpperCase();
     if (!code) return { ok: false, message: 'Escribe un código válido.' };
 
-    for (const [productId, codes] of Object.entries(UNLOCK_CODES)) {
-      if (codes.map((c) => c.toUpperCase()).includes(code)) {
+    let productId: string | null = null;
+    try {
+      const r = await fetch('/api/redeem', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code }),
+      });
+      if (r.ok) productId = ((await r.json()) as { productId?: string }).productId || null;
+      else if (r.status !== 404 && r.status !== 400) {
+        return { ok: false, message: 'No pudimos verificar tu código ahora. Inténtalo de nuevo en un momento.' };
+      }
+    } catch {
+      return { ok: false, message: 'No pudimos verificar tu código ahora. Revisa tu conexión e inténtalo de nuevo.' };
+    }
+
+    {
+      if (productId) {
         if (state.refundedItems.includes(productId)) {
           return { ok: false, message: 'Este artículo fue reembolsado y no puede reactivarse con este correo.' };
         }
@@ -396,8 +410,8 @@ export default function App() {
 
         setState((prev) => {
           const next = { ...prev };
-          const isGuia1 = code === 'GUIA-PRIMERA-TIRADA';
-          const isGuia2 = code === 'GUIA-MAPA-2027';
+          const isGuia1 = productId === 'tirada_3' && code.startsWith('GUIA-');
+          const isGuia2 = productId === 'mapa_astral_2027' && code.startsWith('GUIA-');
           const nextGuiaExtras = [...prev.guiaExtrasRedeemed];
           if (isGuia1 && !nextGuiaExtras.includes('tirada')) nextGuiaExtras.push('tirada');
           if (isGuia2 && !nextGuiaExtras.includes('mapa')) nextGuiaExtras.push('mapa');
@@ -538,7 +552,7 @@ export default function App() {
     }
   };
 
-  if (isAdminRoute) {
+  if (isAdminRoute && import.meta.env.DEV) {
     return (
       <AdminPanel
         state={state}
@@ -731,16 +745,18 @@ export default function App() {
             <button type="button" onClick={() => setLegalPage('contacto')} className="hover:underline">
               {t('legal.contact')}
             </button>
-            <button
-              type="button"
-              onClick={() => {
-                window.history.pushState({}, '', '/admin');
-                setIsAdminRoute(true);
-              }}
-              className="text-[#FBF6EC]/85 hover:text-[#F7DC91]"
-            >
-              Admin
-            </button>
+            {import.meta.env.DEV && (
+              <button
+                type="button"
+                onClick={() => {
+                  window.history.pushState({}, '', '/admin');
+                  setIsAdminRoute(true);
+                }}
+                className="text-[#FBF6EC]/85 hover:text-[#F7DC91]"
+              >
+                Admin
+              </button>
+            )}
           </div>
         </footer>
       </main>

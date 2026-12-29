@@ -27,7 +27,7 @@ export const CandleWidget: React.FC<CandleWidgetProps> = ({
         type="button"
         onClick={onClick}
         disabled={!onClick}
-        aria-label={lit ? `Vela encendida, ${streakDays} días seguidos` : 'Encender vela'}
+        aria-label={lit ? `Vela encendida, ${streakDays} ${streakDays === 1 ? 'día seguido' : 'días seguidos'}` : 'Encender vela'}
         className={`relative inline-flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E9BD55] rounded-2xl ${
           onClick ? 'cursor-pointer active:scale-95 transition-transform' : 'cursor-default'
         }`}
@@ -107,7 +107,7 @@ export const CandleWidget: React.FC<CandleWidgetProps> = ({
       {showBadge && (
         <div className="flex flex-col items-center justify-center w-12 h-12 rounded-full bg-gradient-to-br from-[#F7DC91] via-[#E9BD55] to-[#C99A2E] text-[#2B1730] shadow-[0_4px_16px_rgba(233,189,85,0.35)] border border-[#FBF6EC]/60 shrink-0">
           <span className="font-serif text-lg font-bold leading-none tabular-nums">{streakDays}</span>
-          <span className="text-[11px] font-bold leading-none mt-0.5">días</span>
+          <span className="text-[11px] font-bold leading-none mt-0.5">{streakDays === 1 ? 'día' : 'días'}</span>
         </div>
       )}
     </div>

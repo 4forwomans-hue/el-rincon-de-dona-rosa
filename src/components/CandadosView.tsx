@@ -35,7 +35,7 @@ const CANDADO_CARD_THUMBS: Record<string, number> = {
 
 interface CandadosViewProps {
   state: AppState;
-  onRedeemCode: (code: string) => { ok: boolean; message: string };
+  onRedeemCode: (code: string) => Promise<{ ok: boolean; message: string }>;
   onUpdateBirthMeta: (time: string, city: string) => void;
   onGoToTiradas: () => void;
   onGoToChat: () => void;
@@ -82,9 +82,9 @@ export const CandadosView: React.FC<CandadosViewProps> = ({
     link.click();
   };
 
-  const handleRedeem = (e: React.FormEvent) => {
+  const handleRedeem = async (e: React.FormEvent) => {
     e.preventDefault();
-    const res = onRedeemCode(codeInput.trim().toUpperCase());
+    const res = await onRedeemCode(codeInput.trim().toUpperCase());
     setCodeFeedback(res);
     if (res.ok) setCodeInput('');
   };
@@ -427,7 +427,7 @@ export const CandadosView: React.FC<CandadosViewProps> = ({
               type="text"
               value={codeInput}
               onChange={(e) => setCodeInput(e.target.value)}
-              placeholder="Ej. ROSA-MAPA-2027"
+              placeholder="Ej. ROSA-AB12CD"
               className="w-full rounded-xl bg-[#1E0F24] border border-[#E9BD55]/45 px-4 py-3 text-[15px] uppercase tracking-wider text-[#FBF6EC] placeholder:text-[#FBF6EC]/60 focus:outline-none focus:border-[#E9BD55]"
             />
             {codeFeedback && (

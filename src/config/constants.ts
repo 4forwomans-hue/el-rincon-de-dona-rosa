@@ -3,7 +3,7 @@
 // Edita aquí links de checkout (Cakto), códigos, precios, câmbio e IDs.
 // =====================================================================
 
-export const ADMIN_PIN = '2027';
+export const ADMIN_PIN = import.meta.env.DEV ? '2027' : '';
 export const PIXEL_ID = '000000000000000'; // Reemplazar con Meta Pixel ID real
 export const CONTACT_EMAIL = '4forwomans@gmail.com';
 export const BRAND_HANDLE = 'elrincondedonarosa';
@@ -152,34 +152,6 @@ export const CHECKOUT_URLS: Record<string, string> = {
   pase_1_ano: 'https://pay.cakto.com.br/placeholder-pase-1-ano',
 };
 
-// Códigos de desbloqueo por producto (fáciles de cambiar; en fase 2 se validan en servidor)
-export const UNLOCK_CODES: Record<string, string[]> = {
-  tirada_3: ['ROSA-3C-2027', 'GUIA-PRIMERA-TIRADA'], // Incluye extra del guía "Tu 2027 en Cartas"
-  cruz_celta: ['ROSA-CELTA-2027'],
-  tema_amor: ['ROSA-AMOR-2027'],
-  tema_trabajo: ['ROSA-TRAB-2027'],
-  tema_dinero: ['ROSA-DINE-2027'],
-  tema_familia: ['ROSA-FAMI-2027'],
-  tema_decision: ['ROSA-DECI-2027'],
-  mapa_astral_2027: ['ROSA-MAPA-2027', 'GUIA-MAPA-2027'], // Incluye extra del guía "Tu 2027 en Cartas"
-  prevision_cumpleanos: ['ROSA-CUMPLE-2027'],
-  compatibilidad: ['ROSA-COMPAT-2027'],
-  alma_gemela: ['ROSA-ALMA-2027'],
-  constelacion_familiar: ['ROSA-CONST-2027'],
-  matriz_destino: ['ROSA-MATRIZ-2027'],
-  ano_personal_2027: ['ROSA-ANO-2027'],
-  numeros_repetidos: ['ROSA-NUMS-2027'],
-  angel_guarda: ['ROSA-ANGEL-2027'],
-  numeros_biblia: ['ROSA-BIBLIA-2027'],
-  registros_akashicos: ['ROSA-AKASH-2027'],
-  rituales_especiales: ['ROSA-RITUAL-2027'],
-  horoscopo_semanal_mensual: ['ROSA-HORO-2027'],
-  calendario_lunar: ['ROSA-LUNA-2027'],
-  pack_chat_5: ['ROSA-CHAT5-2027'],
-  pase_7_regalo: ['GUIA-DOBLE-7DIAS'], // 3er código para compradoras de los 2 extras de "Tu 2027 en Cartas"
-  pase_30: ['ROSA-PASE30-2027'],
-  pase_1_ano: ['ROSA-PASEANO-2027'],
-};
 
 export interface CandadoDefinition {
   id: string;
