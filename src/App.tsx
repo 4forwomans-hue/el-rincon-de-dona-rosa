@@ -125,6 +125,22 @@ export default function App() {
     setTimeout(() => setToast(''), 3200);
   };
 
+  // Código que llega por enlace (?codigo=XXXX): se guarda y se canjea al terminar el registro
+  useEffect(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const fromUrl = params.get('codigo');
+      if (fromUrl) {
+        localStorage.setItem('rincon_pending_code', fromUrl.trim().toUpperCase().slice(0, 40));
+        params.delete('codigo');
+        const qs = params.toString();
+        window.history.replaceState({}, '', window.location.pathname + (qs ? `?${qs}` : '') + window.location.hash);
+      }
+    } catch {
+      /* sin almacenamiento disponible */
+    }
+  }, []);
+
   const country = state.profile?.country || 'MX';
 
   const handleOnboardingComplete = (data: {
@@ -473,6 +489,29 @@ export default function App() {
     }
     return { ok: false, message: 'No reconocimos ese código. Revisa el correo que recibiste.' };
   };
+
+  useEffect(() => {
+    if (!state.onboarded) return;
+    let pending: string | null = null;
+    try {
+      pending = localStorage.getItem('rincon_pending_code');
+    } catch {
+      pending = null;
+    }
+    if (!pending) return;
+    try {
+      localStorage.removeItem('rincon_pending_code');
+    } catch {
+      /* ignorar */
+    }
+    handleRedeemCode(pending).then((r) => {
+      if (r.ok) {
+        setActiveTab('candados');
+        showToast(r.message);
+      }
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state.onboarded]);
 
   const handleRedeemShopItem = (itemId: string, selectedCandadoId?: string) => {
     const item = SHOP_ITEMS.find((i) => i.id === itemId);
