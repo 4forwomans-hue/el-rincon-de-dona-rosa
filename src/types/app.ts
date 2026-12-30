@@ -1,6 +1,6 @@
 import type { CountryCode } from '../config/constants';
 
-export type TabId = 'inicio' | 'tiradas' | 'chat' | 'candados' | 'tienda';
+export type TabId = 'inicio' | 'tiradas' | 'chat' | 'candados' | 'tienda' | 'guia';
 export type LegalPageId = 'terminos' | 'privacidad' | 'reembolsos' | 'contacto';
 
 export type ElementType = 'Fuego' | 'Tierra' | 'Aire' | 'Agua';

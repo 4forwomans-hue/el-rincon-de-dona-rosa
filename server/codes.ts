@@ -1,6 +1,9 @@
 // Códigos de desbloqueo: viven SOLO en el servidor (no llegan al navegador).
 // Cada producto de Cakto entrega su código en el correo de acceso.
 export const UNLOCK_CODES: Record<string, string[]> = {
+  "guia_2027": [
+    "GUIA-2ZM583"
+  ],
   "tirada_3": [
     "ROSA-XMJ5WH",
     "GUIA-F8999J"

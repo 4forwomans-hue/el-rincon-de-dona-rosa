@@ -30,6 +30,7 @@ import { AdminPanel } from './components/AdminPanel';
 import { BrandLogo } from './components/BrandLogo';
 import { CandadosView } from './components/CandadosView';
 import { ChatView } from './components/ChatView';
+import { GuiaHomeCard, GuiaView } from './components/GuiaView';
 import { HomeView } from './components/HomeView';
 import { LegalModal } from './components/LegalModal';
 import { OnboardingFlow } from './components/OnboardingFlow';
@@ -444,6 +445,8 @@ export default function App() {
           } else if (productId === 'pase_7_regalo') {
             nextPase = new Date(Math.max(now, prev.paseExpiresAt ? new Date(prev.paseExpiresAt).getTime() : 0) + 7 * 86400000).toISOString();
             bonusGranted = true;
+            // El regalo solo se entrega a compradoras de la guía: también libera "Mi guía 2027".
+            nextUnlocks.guia_2027 = 'permanent';
           } else if (productId === 'pack_chat_5') {
             nextChatExtra += 5;
           } else {
@@ -481,6 +484,8 @@ export default function App() {
                 ? '¡Pase de 1 año activado con éxito!'
                 : productId === 'pase_7_regalo'
                   ? '¡Regalo activado! Disfruta 7 días del Pase Completo.'
+                  : productId === 'guia_2027'
+                    ? '¡Tu guía 2027 ya está en la app!'
                   : productId === 'pack_chat_5'
                     ? '¡Listo! Sumamos 5 preguntas al chat con Doña Rosa.'
                     : '¡Candado desbloqueado! Ya puedes abrir tu lectura.',
@@ -506,10 +511,16 @@ export default function App() {
     }
     handleRedeemCode(pending).then((r) => {
       if (r.ok) {
-        setActiveTab('candados');
-        if (r.message.startsWith('¡Regalo')) {
-          showToast('🎁 ¡Tu regalo está activo: 7 días del Pase Completo! Tu guía "Tu 2027 en Cartas" llegó a tu correo.', 9000);
+        if (r.message.startsWith('¡Regalo') || r.message.startsWith('¡Tu guía')) {
+          setActiveTab('guia');
+          showToast(
+            r.message.startsWith('¡Regalo')
+              ? '🎁 ¡Listo! Tu guía 2027 ya vive aquí en la app y tienes 7 días del Pase Completo. Los PDF también llegaron a tu correo.'
+              : '📖 ¡Tu guía 2027 ya está en la app! Los PDF también llegaron a tu correo.',
+            9000,
+          );
         } else {
+          setActiveTab('candados');
           showToast(r.message, 6000);
         }
       }
@@ -709,6 +720,19 @@ export default function App() {
       {/* Main Content with smooth fade + slide tab transitions */}
       <main className="relative z-10 flex-1 w-full max-w-6xl mx-auto px-4 pt-6 pb-24 md:pb-10">
         <div key={activeTab} className="animate-tab-enter">
+          {activeTab === 'guia' && (
+            <GuiaView birthDate={state.profile?.birthDate} onBack={() => setActiveTab('inicio')} />
+          )}
+
+          {activeTab === 'inicio' && (
+            <div className="mb-5">
+              <GuiaHomeCard
+                unlocked={state.unlockedItems.guia_2027 === 'permanent'}
+                onOpen={() => setActiveTab('guia')}
+              />
+            </div>
+          )}
+
           {activeTab === 'inicio' && (
             <HomeView
               state={state}
