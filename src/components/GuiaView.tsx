@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ArrowLeft, BookOpen, Search, Sparkles, X } from 'lucide-react';
 import { cardImageUrl } from '../data/tarotDeck';
-import { FICHAS_GUIA, GUIA_GRUPOS, cartaDeNacimiento, type FichaGuia } from '../data/guia2027';
+import { FICHAS_GUIA, GUIA_GRUPOS, cartaDeNacimiento, segundaCarta, type FichaGuia } from '../data/guia2027';
 
 interface GuiaViewProps {
   birthDate?: string;
@@ -103,6 +103,8 @@ export const GuiaView: React.FC<GuiaViewProps> = ({ birthDate, onBack }) => {
   }, [grupo, busca]);
 
   const fichaMia = miCarta != null ? FICHAS_GUIA[miCarta] : null;
+  const n2 = birthDate ? segundaCarta(birthDate) : null;
+  const fichaDos = n2 != null ? FICHAS_GUIA[n2] : null;
 
   return (
     <div className="space-y-5">
@@ -128,6 +130,24 @@ export const GuiaView: React.FC<GuiaViewProps> = ({ birthDate, onBack }) => {
             </p>
             <p className="font-serif text-[20px] text-[#F7DC91] leading-tight">{fichaMia.nombre}</p>
             <p className="text-[14px] text-[#FBF6EC]/90">{fichaMia.idea}</p>
+          </div>
+        </button>
+      )}
+
+      {fichaDos && (
+        <button
+          type="button"
+          onClick={() => setAbierta(fichaDos)}
+          className="glass-card w-full p-4 flex items-center gap-4 text-left border border-[#E9BD55]/60"
+        >
+          <img src={cardImageUrl(fichaDos.id)} alt={fichaDos.nombre} width={480} height={800} className="w-16 h-auto rounded-lg" />
+          <div>
+            <p className="text-[13px] uppercase tracking-wider text-[#E9BD55] flex items-center gap-1">
+              🔓 Tu segunda carta, revelada
+            </p>
+            <p className="font-serif text-[20px] text-[#F7DC91] leading-tight">{fichaDos.nombre}</p>
+            <p className="text-[14px] text-[#FBF6EC]/90">{fichaDos.idea}</p>
+            <p className="text-[13px] text-[#E9BD55] mt-1">Tus 3 preguntas a Doña Rosa te esperan en la pestaña Doña Rosa.</p>
           </div>
         </button>
       )}

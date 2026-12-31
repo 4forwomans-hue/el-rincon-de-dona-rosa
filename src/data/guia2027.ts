@@ -962,3 +962,12 @@ export function cartaDeNacimiento(birthDate: string): number | null {
   const n = String(total).split('').reduce((a, b) => a + Number(b), 0);
   return n >= 0 && n <= 21 ? n : null;
 }
+
+/** Segunda carta de la página de ventas (misma cuenta): ((n-5+1+(día%12))%13)+5. */
+export function segundaCarta(birthDate: string): number | null {
+  const n = cartaDeNacimiento(birthDate);
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(birthDate || '');
+  if (n == null || !m) return null;
+  const dia = Number(m[3]);
+  return ((n - 5 + 1 + (dia % 12)) % 13 + 13) % 13 + 5;
+}
